@@ -91,6 +91,21 @@ textarea{width:100%;min-height:200px;margin-top:12px;font:14px/1.4 ui-monospace,
 .where{display:block;font:500 13px Assistant,system-ui,sans-serif;color:var(--soft);margin-top:2px}
 .sub{font:600 14px Assistant,system-ui,sans-serif;color:var(--navy);margin:14px 0 0;padding-bottom:4px;border-bottom:1px solid var(--line)}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+@media(min-width:601px){
+ .top,.tabs,.stops{max-width:660px}
+ main{max-width:calc(660px + 2*max(4vw,14px))}
+ .sec{padding:6px 16px 8px}
+ .row{grid-template-columns:minmax(0,1fr) 92px 176px;gap:4px 12px;padding:14px 2px}
+ .nm{font-size:19px}.nick{font-size:15px}
+ .tag{font-size:15px;padding:3px 10px;border-radius:8px}
+ .step{gap:4px}
+ .step button{width:56px;height:56px;font-size:26px;border-radius:12px}
+ .step output{width:48px;font-size:28px}
+ .step .tog{min-width:80px;height:56px;padding:0 14px;font-size:17px}
+ .sub{font-size:16px;margin-top:18px}
+ .pick{min-height:64px;padding:14px 4px}.what{font-size:19px}.what small{font-size:15px}
+ .big{font-size:30px}.box{width:32px;height:32px}
+}
 @media(max-width:600px){
  .chip{font-size:13px;padding:4px 6px}.chip b{display:none}
  .sec{padding:4px 10px 6px}
@@ -147,7 +162,7 @@ const SECS=[
  ['Chai & frappe','','Chai & frappe',[
   ['Chai','',F,'Full shelf'],
   '#Frappe powders',
-  ['Vanilla Bean','',2,'bags'],['Frozen Hot Chocolate','',2,'bags'],['Neutral','',2,'bags'],['Mocha Powder','',2,'bags']]]
+  ['Vanilla Bean','',3,'bags'],['Frozen Hot Chocolate','',3,'bags'],['Neutral','',3,'bags'],['Mocha Powder','',3,'bags']]]
 ];
 const ITEMS=[];
 const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-');
