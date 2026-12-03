@@ -1,6 +1,6 @@
 // Offline support: keeps a copy of the app on the device so it opens without Wi-Fi.
 // When you change index.html, bump VERSION so devices pick up the new copy.
-const VERSION = 'restock-v1';
+const VERSION = 'restock-v2';
 const FILES = [
   './',
   'index.html',
