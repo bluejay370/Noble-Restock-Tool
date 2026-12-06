@@ -144,29 +144,31 @@ const SECS=[
   ['Trash Bags','',1,'box'],['Grounds Trash Bags','',1,'box'],['Drip Coffee Filters','',1,'box'],['Cold Brew Filters','',1,'bag'],
   '#To-go & napkins',
   ['Straws','',2,'boxes'],['Sleeves','',1,'box'],['Napkins','',4,'sleeves'],['Stirrers','Stoppers',1,'box'],
-  ['Drink Carriers','',1,'sleeve'],['Travellers','',4,'travellers'],['Handle Bags','',F,'No max set'],['Multifold Paper Towels','',1,'box']]],
+  ['Drink Carriers','',1,'sleeve'],['Travellers','',4,'travellers'],['Handle Bags','',F,'No max set'],['Multifold Paper Towels','',1,'box'],
+  '#Sweeteners & snacks',
+  ['Stevia','Green',1,'box'],['Splenda','Yellow',1,'box'],['Sugar in the Raw','Brown',1,'box'],['Sugar','',1,'box'],
+  ['Fruit Snacks','',1,'box'],['Pirate’s Booty','',1,'box']]],
  ['Alt milk','','Alt milk',[
   ['Almond Milk','',1],['Oat Milk','',3]]],
- ['Syrups & sugars','','Syrups & sugars',[
+ ['Syrups & sauces','','Syrups & sauces',[
   '#Sauces & matcha',
   ['Mocha','',3],['White Mocha','',3],['Caramel','',3],['Matcha','',2],['Apple Cider','',2],['Hot Chocolate','',3],['Honey','',3],
   '#Syrups',
   ['Vanilla','',8],['Simple Syrup','',4],['Maple','',4],['SF Caramel','',4],['SF Vanilla','',4],
-  ['Blackberry','',4],['Lavender','',4],['Hazelnut','',4],['Seasonal Syrup','',4],
-  '#Sweeteners & snacks',
-  ['Stevia','Green',1,'box'],['Splenda','Yellow',1,'box'],['Sugar in the Raw','Brown',1,'box'],['Sugar','',1,'box'],
-  ['Fruit Snacks','',1,'box'],['Pirate’s Booty','',1,'box']]],
+  ['Blackberry','',4],['Lavender','',4],['Hazelnut','',4],['Seasonal Syrup','',4]]],
  ['Tea','','Tea',[
   ['English Breakfast','',F,'Full container'],['Earl Grey','',F,'Full container'],['Jasmine Green','',F,'Full container'],
   ['Blueberry Hibiscus','',F,'Full container'],['Chamomile Medley','',F,'Full container'],['Peppermint Sage','',F,'Full container'],['Yuzu Peach Green','',F,'Full container']]],
  ['Chai & frappe','','Chai & frappe',[
   ['Chai','',F,'Full shelf'],
   '#Frappe powders',
-  ['Vanilla Bean','',3,'bags'],['Frozen Hot Chocolate','',3,'bags'],['Neutral','',3,'bags'],['Mocha Powder','',3,'bags']]]
+  ['Vanilla Bean','',2,'bags'],['Frozen Hot Chocolate','',2,'bags'],['Neutral','',2,'bags'],['Mocha Powder','',2,'bags']]]
 ];
 const ITEMS=[];
 const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-');
-SECS.forEach((s,si)=>s[3].forEach(it=>{if(typeof it!=='string')ITEMS.push({id:slug(it[0]),sec:si,name:it[0],nick:it[1],par:it[2],unit:it[3]||''})}));
+// In the storage room, sweeteners & snacks sit with the syrups, so the pull list puts them there.
+const PULL_WITH={'Sweeteners & snacks':'Syrups & sauces'};
+SECS.forEach((s,si)=>{let sub='';s[3].forEach(it=>{if(typeof it==='string'){sub=it.slice(1);return}const pw=PULL_WITH[sub];ITEMS.push({id:slug(it[0]),sec:si,pull:pw?SECS.findIndex(x=>x[0]===pw):si,name:it[0],nick:it[1],par:it[2],unit:it[3]||''})})});
 const byId=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
 const KEY='restock-v3';
 let S={c:{},r:{},done:{},view:'count'};
@@ -186,7 +188,7 @@ function rowHTML(i){
 }
 function pulls(){
   const out=[];
-  SECS.forEach((s,si)=>{const its=ITEMS.filter(i=>i.sec===si&&grab(i));if(its.length)out.push([s[0],its.map(i=>({k:i.id,n:i.name,nick:i.nick,q:i.par===F?'Fill':grab(i),u:i.par===F?i.unit:(i.unit||'')}))])});
+  SECS.forEach((s,si)=>{const its=ITEMS.filter(i=>i.sec===si&&i.pull===si&&grab(i)).concat(ITEMS.filter(i=>i.pull===si&&i.sec!==si&&grab(i)));if(its.length)out.push([s[0],its.map(i=>({k:i.id,n:i.name,nick:i.nick,q:i.par===F?'Fill':grab(i),u:i.par===F?i.unit:(i.unit||'')}))])});
   return out;
 }
 function head(){
