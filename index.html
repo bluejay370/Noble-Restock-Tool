@@ -210,7 +210,7 @@ function render(){
   }else{
     const P=pulls();const all=P.flatMap(g=>g[1]);
     m.innerHTML=(all.length?P.map(g=>'<section class="sec"><div class="sh"><h2>'+esc(g[0])+'</h2></div>'+g[1].map(x=>'<button class="pick'+(S.done[x.k]?' done':'')+'" data-a="tick" data-k="'+esc(x.k)+'"><span class="box">'+(S.done[x.k]?'✓':'')+'</span><span class="what">'+esc(x.n)+(x.nick?' <small>'+esc(x.nick)+'</small>':'')+(x.u&&x.q!=='Fill'?'<small>'+esc(x.u)+'</small>':'')+(x.q==='Fill'?'<small>'+esc(x.u)+'</small>':'')+'</span><span class="big">'+(x.q==='Fill'?'fill':x.q)+'</span></button>').join('')+'</section>').join('')
-      :'<div class="empty">Everything’s at max. Nothing to grab.</div>')
+      :'<div class="empty">Nothing to grab.</div>')
      +'<div class="actions">'+(all.length?'<button data-a="copy">Copy as text</button>':'')+'<button class="ghost" data-a="reset">Start new count</button></div><div id="copyout"></div>';
   }
   head();
